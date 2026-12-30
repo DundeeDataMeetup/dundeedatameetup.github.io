@@ -11,18 +11,22 @@ Dundee Data Meetup is dedicated to fostering an inclusive community where indivi
 ## Tech Stack
 
 This website is built with:
-- **Jekyll 4.3.3** - Static site generator
+
+- **Jekyll 3.10** - Static site generator, via the [`github-pages`](https://github.com/github/pages-gem) gem so local builds match production
 - **Bootstrap 5** - CSS framework
 - **GitHub Pages** - Hosting platform
 
 ## Project Structure
 
-```
+```text
 ├── _config.yml              # Jekyll configuration
 ├── _events/                 # Event markdown files organized by year
 │   ├── 2023/
 │   ├── 2024/
-│   └── 2025/
+│   ├── 2025/
+│   └── 2026/
+├── _data/                   # Donation and sponsorship packages
+├── _includes/               # Reusable template snippets
 ├── _layouts/                # Page templates
 │   ├── default.html         # Base layout
 │   └── event.html           # Event page layout
@@ -36,38 +40,43 @@ This website is built with:
 │   └── slides/              # Event presentation slides. NB: Files over 25MB are now stored in the DDM Google Drive.
 ├── data/                    # Data files
 │   └── attendance.csv       # Event attendance records
+├── governance/              # Constitution, code of conduct and privacy policy
 ├── index.html               # Homepage
 ├── events.html              # Events listing page
 ├── speakers.html            # Speakers page
 ├── speak.html               # Call for speakers
 ├── about.html               # About page
-└── code-of-conduct.html     # Code of conduct
+├── donate.html              # Donations page
+└── sponsorship.html         # Sponsorship page
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Ruby (version 2.7 or higher)
+- Ruby (version 3.3 or higher, see `.ruby-version`)
 - Bundler gem
 
 ### Installation
 
 1. Clone the repository:
-```bash
-git clone https://github.com/DundeeDataMeetup/dundeedatameetup.github.io.git
-cd dundeedatameetup.github.io
-```
+
+   ```bash
+   git clone https://github.com/DundeeDataMeetup/dundeedatameetup.github.io.git
+   cd dundeedatameetup.github.io
+   ```
 
 2. Install dependencies:
-```bash
-bundle install
-```
+
+   ```bash
+   bundle install
+   ```
 
 3. Run the development server:
-```bash
-bundle exec jekyll serve
-```
+
+   ```bash
+   bundle exec jekyll serve
+   ```
 
 4. Open your browser and navigate to `http://localhost:4000`
 
@@ -95,7 +104,7 @@ slides:
 ```
 
 > [!NOTE]
-> Files over 25MB should be stored in the DDM Google Drive instead of the repository. 
+> Files over 25MB should be stored in the DDM Google Drive instead of the repository.
 > This is to enable test branches to deploy to Cloudflare Pages without exceeding repository size limits.
 
 ### Adding a New Speaker

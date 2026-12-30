@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # Raise one combined PR a month rather than one per gem
+    groups:
+      gems:
+        patterns:
+          - "*"
